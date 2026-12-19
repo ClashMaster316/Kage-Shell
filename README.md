@@ -105,14 +105,6 @@ systemctl --user enable --now pipewire pipewire-pulse wireplumber
 
 The scripts expect the shell to live in `~/.config/quickshell`.
 
-```bash
-# back up an existing config first, if you have one
-[ -d ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak
-
-git clone https://github.com/<your-username>/<your-repo>.git ~/.config/quickshell
-mkdir -p ~/Pictures/Wallpapers
-```
-
 Put some images in `~/Pictures/Wallpapers` (png, jpg, webp, bmp or gif) for the wallpaper popup.
 
 ### 4. Start it
