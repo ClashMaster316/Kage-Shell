@@ -5,7 +5,8 @@ A complete desktop shell for [Hyprland](https://hypr.land), built with [Quickshe
 <!--
 Add screenshots here, for example:
 ![Bar and control panel](screenshots/control-panel.png)
-![App launcher](screenshots/launcher.png)
+![App launcher](screenshots/launcher.png)<img width="1919" height="1080" alt="Screenshot_2026-12-19_16-25-05" src="https://github.com/user-attachments/assets/b48be3e8-cf24-4251-bde1-2c6ffbf69b95" />
+
 -->
 
 ## Features
