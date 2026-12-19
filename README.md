@@ -2,12 +2,8 @@
 
 A complete desktop shell for [Hyprland](https://hypr.land), built with [Quickshell](https://quickshell.org) and QML. It replaces the usual stack of bar, notification daemon, app launcher, lock screen, OSD and a pile of helper scripts with a single, consistent, themeable config.
 
-<!--
-Add screenshots here, for example:
-![Bar and control panel](screenshots/control-panel.png)
-![App launcher](screenshots/launcher.png)<img width="1919" height="1080" alt="Screenshot_2026-12-19_16-25-05" src="https://github.com/user-attachments/assets/b48be3e8-cf24-4251-bde1-2c6ffbf69b95" />
+<img width="1919" height="1080" alt="Screenshot_2026-12-19_16-25-05" src="https://github.com/user-attachments/assets/be64fb67-a31f-441a-bf86-091bca90cf58" />
 
--->
 
 ## Features
 
