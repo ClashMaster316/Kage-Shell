@@ -163,6 +163,7 @@ hl.on("hyprland.start", function()
 end)
 
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("qs ipc call lock lock"))
 ```
 
 **📜 Classic `hyprland.conf` syntax:**
