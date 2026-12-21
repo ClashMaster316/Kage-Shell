@@ -159,6 +159,22 @@ systemctl --user enable --now pipewire pipewire-pulse wireplumber
 
 The scripts expect the shell to live in `~/.config/quickshell`.
 
+First, clone the repository:
+
+```bash
+git clone https://github.com/ClashMaster316/QuickShell-Dot-Pill.git ~/Quickshell-Dot-Pill
+```
+
+Once that succeeds, back up any existing config and copy in the new one:
+
+```bash
+# back up any existing config first
+[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
+
+mkdir -p ~/.config
+cp -r ~/Quickshell-Dot-Pill/quickshell ~/.config
+```
+
 Put some images in `~/Pictures/Wallpapers` (png, jpg, webp, bmp or gif) for the wallpaper popup. 🖼️
 
 ### 🚀 4. Start It
