@@ -122,7 +122,7 @@ sudo pacman -S --needed \
   wl-clipboard cliphist xdg-utils \
   grim slurp jq wf-recorder satty libnotify \
   hyprpicker awww gammastep \
-  kitty
+  kitty git
 ```
 
 | | Package | Used for |
