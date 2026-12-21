@@ -174,6 +174,11 @@ Once that succeeds, back up any existing config and copy in the new one:
 mkdir -p ~/.config
 cp -r ~/Quickshell-Dot-Pill/quickshell ~/.config
 ```
+<center>
+-----------------OR-----------------
+</center>
+
+Download from the releases extract it yourself.
 
 Put some images in `~/Pictures/Wallpapers` (png, jpg, webp, bmp or gif) for the wallpaper popup. 🖼️
 
