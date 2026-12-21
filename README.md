@@ -21,6 +21,7 @@ https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
 
 - [✨ Features](#-features)
 - [📋 Requirements](#-requirements)
+- [🚨 Disclaimer](#-disclaimer)
 - [📦 Installation](#-installation)
   - [🧩 1. Install Packages](#-1-install-packages)
   - [🔧 2. Enable Services](#-2-enable-services)
@@ -91,6 +92,17 @@ https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
 
 > [!IMPORTANT]
 > Hyprland older than 0.55 won't work. Workspace switching depends on the new Lua dispatcher syntax.
+
+---
+
+## 🚨 Disclaimer
+
+This project is provided **"as is"**, without warranty of any kind. Use it at your own risk. The author accepts no responsibility for any damage, data loss, lockouts or other issues arising from its installation or use.
+
+Before installing, back up your existing configuration and review the code. Please also [test the lock screen safely](#-lock-screen-read-this-first) before relying on it.
+
+> [!NOTE]
+> 🤖 This shell was developed with the help of AI.
 
 ---
 
