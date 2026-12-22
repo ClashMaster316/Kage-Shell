@@ -209,7 +209,7 @@ Stop the shell with `qs kill`.
 
 ---
 
-## 💊 Expanding Pill Mode (New)
+## ✨ Expanding Pill Mode (New)
 
 By default, popups grow out of the clock pill. With this alternative `shell.qml`, **the pill itself expands** and shows the page inside it. This step is optional and comes after [Installation](#-installation).
 
