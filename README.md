@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
 
 **🕐 Bar**
 - A floating clock pill at the top of the screen that expands on hover into quick actions: calendar, control panel, wallpaper, notifications, screenshot, clipboard and color picker.
-- A workspace pill with one shape per workspace (workspaces 1-5 always visible, 6-10 only while they hold windows). Click or scroll to switch.
+- A workspace pill with one shape per workspace (workspaces 1-5 always visible, 6-10 only while they hold windows). Click to switch.
 - Popups grow out of the pill and slide past each other when you switch between them. Click outside to close.
 
 **🎛️ Control Panel**
