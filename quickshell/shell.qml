@@ -31,8 +31,6 @@ ShellRoot {
     property real pageProgress: 1
     // 0 -> 1 while the pages slide
     property bool switchingPopup: false
-    // true while the island is changing size; turns its size animations on
-    property bool morphing: false
     // ── State that must outlive the popups ──────────────────────────
     // Control panel
     property bool caffeine: false
@@ -161,61 +159,46 @@ ShellRoot {
     }
 
     onActivePopupChanged: {
-        // must be set before anything that changes the island's size
-        morphing = true;
-        morphTimer.restart();
-        pageSlideAnim.stop();
-
-        if (activePopup === "") {
-            switchingPopup = false;
-            previousPopup = "";
-            popupVisible = false; // island shrinks back into the pill
-            unloadTimer.restart(); // keep the page until it has finished
-            return;
-        }
-
-        unloadTimer.stop();
-        if (popupVisible && shownPopup !== "" && shownPopup !== activePopup) {
-            previousPopup = shownPopup;
-            prevPageW = clockActionPill.pageW;
-            prevPageH = clockActionPill.pageH;
-            switchDirection = popupIndex(activePopup) >= popupIndex(shownPopup) ? 1 : -1;
-            pageProgress = 0;
-            switchingPopup = true;
-            shownPopup = activePopup;
-            pageSlideAnim.start();
+        if (activePopup !== "") {
+            const switching = popupVisible && shownPopup !== "" && shownPopup !== activePopup;
+            if (switching) {
+                // popup -> another popup: the two pages slide past each other
+                previousPopup = shownPopup;
+                prevPageW = actionPopup.pageW;
+                prevPageH = actionPopup.pageH;
+                switchDirection = popupIndex(activePopup) >= popupIndex(shownPopup) ? 1 : -1;
+                pageProgress = 0;
+                switchingPopup = true;
+                pageSlideAnim.stop();
+                openAnim.stop();
+                closeAnim.stop();
+                settleAnim.stop();
+                shownPopup = activePopup;
+                popupVisible = true;
+                pageSlideAnim.start();
+                // switched while the card was still opening or closing: bring it back to fully open
+                if (Math.abs(popupCard.progress - 1) > 0.001)
+                    settleAnim.start();
+            } else {
+                // nothing open (or re-opening the same one): grow out of the pill
+                previousPopup = "";
+                switchingPopup = false;
+                pageProgress = 1;
+                shownPopup = activePopup;
+                popupVisible = true;
+                pageSlideAnim.stop();
+                closeAnim.stop();
+                settleAnim.stop();
+                openAnim.stop();
+                openAnim.start();
+            }
         } else {
-            previousPopup = "";
+            pageSlideAnim.stop();
+            settleAnim.stop();
             switchingPopup = false;
-            pageProgress = 1;
-            shownPopup = activePopup;
-            popupVisible = true;
-        }
-    }
-
-    Timer {
-        id: morphTimer
-        interval: 450
-        onTriggered: root.morphing = false
-    }
-
-    Timer {
-        id: unloadTimer
-        interval: 340
-        onTriggered: root.shownPopup = ""
-    }
-
-    NumberAnimation {
-        id: pageSlideAnim
-        target: root
-        property: "pageProgress"
-        from: 0
-        to: 1
-        duration: 420
-        easing.type: Easing.OutCubic
-        onFinished: {
-            root.switchingPopup = false;
-            root.previousPopup = "";
+            previousPopup = "";
+            openAnim.stop();
+            closeAnim.start();
         }
     }
 
@@ -320,7 +303,7 @@ ShellRoot {
     // ── Click outside to close; also lets a popup take keyboard input ──
     // ── Click outside to close; also lets a popup take keyboard input ──
     HyprlandFocusGrab {
-        windows: [mainBar]
+        windows: [actionPopup, mainBar]
         active: root.popupVisible && root.closeOnOutsideClick && !lockscreen.locked
         onCleared: root.activePopup = ""
     }
@@ -329,20 +312,8 @@ ShellRoot {
     PanelWindow {
         id: mainBar
 
-        // tall enough for the biggest page; never resizes
-        implicitHeight: 10 + 36 + 640 + root.popupPadding
-        exclusiveZone: 46
+        implicitHeight: 46
         color: "transparent"
-        WlrLayershell.keyboardFocus: root.popupVisible ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
-
-        // clicks pass through everywhere except the two pills
-        mask: Region {
-            item: clockActionPill
-
-            Region {
-                item: workspacePill
-            }
-        }
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "clock-action-pill"
 
@@ -401,19 +372,13 @@ ShellRoot {
                 }
             ]
 
-            // page size per popup
-            readonly property int controlContentH: (root.shownPopup === "control-panel" && contentLoader.item) ? Math.min(640, Math.round(contentLoader.item.implicitHeight)) : 338
-            readonly property int pageW: ({ "calendar": 640, "control-panel": 600, "wallpaper": 560, "notifications": 380, "screenshot": 400, "clipboard": 380, "color-picker": 560 })[root.shownPopup] || 300
-            readonly property int pageH: ({ "calendar": 340, "control-panel": controlContentH, "wallpaper": 456, "notifications": 440, "screenshot": 228, "clipboard": 460, "color-picker": 256 })[root.shownPopup] || 260
-            readonly property bool open: root.popupVisible
-
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
             anchors.topMargin: 10
-            width: open ? Math.max(expandedWidth, pageW + 2 * root.popupPadding) : (expanded ? expandedWidth : collapsedWidth)
-            height: open ? 36 + pageH + root.popupPadding : 36
-            radius: open ? root.popupRadius : 18
-            color: "#0e0e0e"
+            width: expanded ? expandedWidth : collapsedWidth
+            height: 36
+            radius: height / 2
+            color: expanded ? "#e20e0e0e" : "#0e0e0e"
             border.color: root.activePopup !== "" ? Theme.accent60 : "#30ffffff"
             border.width: 1
 
@@ -430,10 +395,7 @@ ShellRoot {
             Row {
                 id: mainRow
 
-                // stays in the top strip while the island grows downward
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: parent.top
-                height: 36
+                anchors.centerIn: parent
                 spacing: 0
 
                 // collapsed: clock
@@ -499,7 +461,7 @@ ShellRoot {
                             property bool isActive: root.activePopup === modelData.actionId
 
                             width: glyph.implicitWidth
-                            height: 36 // full-height click target
+                            height: clockActionPill.height // full-height click target
 
                             Text {
                                 id: glyph
@@ -579,103 +541,19 @@ ShellRoot {
                 }
             }
 
-            // ── The open page, inside the island itself ─────────────────
-            Item {
-                id: pageViewport
-
-                property real contentOpacity: clockActionPill.open ? 1 : 0
-
-                anchors.fill: parent
-                anchors.topMargin: 36
-                anchors.leftMargin: root.popupPadding
-                anchors.rightMargin: root.popupPadding
-                anchors.bottomMargin: Math.min(root.popupPadding, Math.max(0, parent.height - 36))
-                clip: true
-
-                Behavior on contentOpacity {
-                    NumberAnimation {
-                        duration: 220
-                        easing.type: Easing.OutCubic
-                    }
-                }
-
-                Item {
-                    id: pageHolder
-
-                    // how far the pages travel sideways when you switch
-                    readonly property real travel: width * 0.3
-
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: clockActionPill.pageW
-                    height: clockActionPill.pageH
-
-                    // previous popup slides out and fades away
-                    Loader {
-                        id: previousPage
-
-                        width: root.prevPageW
-                        height: root.prevPageH
-                        active: root.switchingPopup && root.previousPopup !== ""
-                        source: root.popupSource(root.previousPopup)
-                        x: (pageHolder.width - width) / 2 - (root.switchingPopup ? root.switchDirection * root.pageProgress * pageHolder.travel : 0)
-                        opacity: pageViewport.contentOpacity * (root.switchingPopup ? Math.max(0, 1 - root.pageProgress * 1.8) : 0)
-                        onLoaded: {
-                            if (root.shellPopups.indexOf(root.previousPopup) >= 0)
-                                item.shell = root;
-                        }
-                        onStatusChanged: {
-                            if (status === Loader.Error)
-                                console.error("Failed to load previous popup:", source);
-                        }
-                    }
-
-                    // new popup slides in and fades up
-                    Loader {
-                        id: contentLoader
-
-                        width: clockActionPill.pageW
-                        height: clockActionPill.pageH
-                        active: root.shownPopup !== ""
-                        source: root.popupSource(root.shownPopup)
-                        x: (pageHolder.width - width) / 2 + (root.switchingPopup ? root.switchDirection * (1 - root.pageProgress) * pageHolder.travel : 0)
-                        opacity: pageViewport.contentOpacity * (root.switchingPopup ? Math.min(1, root.pageProgress * 1.8) : 1)
-                        onLoaded: {
-                            if (root.shellPopups.indexOf(root.shownPopup) >= 0)
-                                item.shell = root;
-                        }
-                        onStatusChanged: {
-                            if (status === Loader.Error)
-                                console.error("Failed to load popup:", source);
-                        }
-                    }
-                }
-            }
-
-            Behavior on height {
-                enabled: root.morphing
-
-                NumberAnimation {
-                    duration: root.popupVisible ? 420 : 340
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            Behavior on radius {
-                NumberAnimation {
-                    duration: 340
-                    easing.type: Easing.OutCubic
-                }
-            }
-
             Behavior on width {
-                enabled: root.morphing || !root.popupVisible
-
                 NumberAnimation {
                     duration: 420
                     easing.type: Easing.OutCubic
                 }
             }
 
+            Behavior on color {
+                ColorAnimation {
+                    duration: 350
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         // ── Workspace pill (left of the clock pill) ─────────────────
@@ -791,8 +669,7 @@ ShellRoot {
             // sits to the left of the clock pill and follows it when it expands
             anchors.right: clockActionPill.left
             anchors.rightMargin: 10
-            anchors.top: clockActionPill.top
-            anchors.topMargin: 2
+            anchors.verticalCenter: clockActionPill.verticalCenter
             width: expanded ? expandedWidth : collapsedWidth
             height: 32
             radius: height / 2
@@ -1057,6 +934,234 @@ ShellRoot {
                     easing.type: Easing.OutCubic
                 }
             }
+        }
+    }
+
+    // ── The popup: grows out of the pill; popups slide past each other when you switch ──
+    // How it stays smooth:
+    //  - the window never resizes (it is as big as the biggest popup), only the card inside it does
+    //  - the pages keep their size and are never scaled, so text stays sharp; a clipping viewport
+    //    that follows the growing card reveals them
+    //  - switching popups animates the card to its new size while the pages cross-fade and slide
+    PopupWindow {
+        id: actionPopup
+
+        readonly property bool isCalendar: root.shownPopup === "calendar"
+        readonly property bool isControl: root.shownPopup === "control-panel"
+        readonly property bool isWallpaper: root.shownPopup === "wallpaper"
+        readonly property bool isNotifications: root.shownPopup === "notifications"
+        readonly property bool isScreenshot: root.shownPopup === "screenshot"
+        readonly property bool isClipboard: root.shownPopup === "clipboard"
+        readonly property bool isColorPicker: root.shownPopup === "color-picker"
+
+        // content size per popup (what the page itself gets); the card adds the padding around it
+        readonly property int controlMaxContent: 640
+        readonly property int controlContentH: (isControl && contentLoader.item) ? Math.min(controlMaxContent, Math.round(contentLoader.item.implicitHeight)) : 338
+        readonly property int pageW: isCalendar ? 640 : isControl ? 600 : isWallpaper ? 560 : isNotifications ? 380 : isScreenshot ? 400 : isClipboard ? 380 : isColorPicker ? 560 : 300
+        readonly property int pageH: isCalendar ? 340 : isControl ? controlContentH : isWallpaper ? 456 : isNotifications ? 440 : isScreenshot ? 228 : isClipboard ? 460 : isColorPicker ? 256 : 260
+        readonly property int cardWidth: pageW + 2 * root.popupPadding
+        readonly property int cardHeight: pageH + 2 * root.popupPadding
+
+        // The window starts at the top of the screen (over the pill), so the card
+        // has room to slide down out of it. Padding keeps the overshoot from clipping.
+        readonly property int padX: 32
+        readonly property int topPad: mainBar.implicitHeight
+        readonly property int bottomPad: 56
+        // the window is sized for the biggest popup and stays that size
+        readonly property int maxCardWidth: 640 + 2 * root.popupPadding
+        readonly property int maxCardHeight: controlMaxContent + 2 * root.popupPadding
+
+        visible: root.popupVisible && mainBar.width > 0
+        color: "transparent"
+        implicitWidth: maxCardWidth + padX * 2
+        implicitHeight: topPad + maxCardHeight + bottomPad
+        anchor.window: mainBar
+        anchor.rect.x: Math.round((mainBar.width - implicitWidth) / 2)
+        anchor.rect.y: 0
+        anchor.rect.width: implicitWidth
+        anchor.rect.height: implicitHeight
+
+        Item {
+            id: popupCard
+
+            // 0 = tucked into the pill, 1 = fully open (a touch past 1 while it settles)
+            property real progress: 0
+            // how far above its resting place the card starts (px). Keep <= topPad.
+            readonly property real slideDistance: 44
+            // how much of its final size the background has right now (grows out of the top-center)
+            readonly property real sx: 0.25 + 0.75 * Math.max(0, progress)
+            readonly property real sy: 0.12 + 0.88 * Math.max(0, progress)
+
+            anchors.top: parent.top
+            anchors.topMargin: actionPopup.topPad - slideDistance * (1 - progress) // SLIDE
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: actionPopup.cardWidth
+            height: actionPopup.cardHeight
+            opacity: Math.min(1, Math.max(0, progress) * 2.5)
+
+            // switching popups: the card glides to the new size instead of snapping
+            Behavior on width {
+                enabled: root.switchingPopup
+
+                NumberAnimation {
+                    duration: 420
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Behavior on height {
+                enabled: root.switchingPopup
+
+                NumberAnimation {
+                    duration: 420
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            // open: one smooth ease out with a soft overshoot (no stop-and-go between two animations)
+            NumberAnimation {
+                id: openAnim
+
+                target: popupCard
+                property: "progress"
+                to: 1
+                duration: 520
+                easing.type: Easing.OutBack
+                easing.overshoot: 0.7
+            }
+
+            // close: slides back up and shrinks into the pill
+            NumberAnimation {
+                id: closeAnim
+
+                target: popupCard
+                property: "progress"
+                to: 0
+                duration: 340
+                easing.type: Easing.InOutCubic
+                onFinished: {
+                    root.popupVisible = false;
+                    root.shownPopup = "";
+                }
+            }
+
+            // switched popups while the card was still opening/closing: finish opening
+            NumberAnimation {
+                id: settleAnim
+
+                target: popupCard
+                property: "progress"
+                to: 1
+                duration: 300
+                easing.type: Easing.OutCubic
+            }
+
+            // one progress value drives both pages
+            NumberAnimation {
+                id: pageSlideAnim
+
+                target: root
+                property: "pageProgress"
+                from: 0
+                to: 1
+                duration: 420
+                easing.type: Easing.OutCubic
+                onFinished: {
+                    root.switchingPopup = false;
+                    root.previousPopup = "";
+                    root.pageProgress = 1;
+                }
+            }
+
+            // ── Background: resized (not scaled), so the corners stay round while it grows ──
+            Rectangle {
+                id: bg
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 0
+                width: popupCard.width * popupCard.sx
+                height: popupCard.height * popupCard.sy
+                radius: root.popupRadius
+                color: "#0e0e0e"
+                border.color: "#30ffffff"
+                border.width: 1
+            }
+
+            // ── Viewport: the padded part of the background; it clips the pages ──
+            Item {
+                id: pageViewport
+
+                // content fades in once the card has grown, and out first on close
+                readonly property real contentOpacity: Math.max(0, Math.min(1, (popupCard.progress - 0.3) / 0.5))
+
+                x: (popupCard.width - bg.width) / 2 + root.popupPadding
+                y: root.popupPadding
+                width: Math.max(0, bg.width - 2 * root.popupPadding)
+                height: Math.max(0, bg.height - 2 * root.popupPadding)
+                clip: true
+
+                // The holder keeps the pages at their final spot on the card, whatever the viewport does
+                Item {
+                    id: pageHolder
+
+                    // how far the pages travel sideways when you switch
+                    readonly property real travel: width * 0.3
+
+                    x: -(popupCard.width - bg.width) / 2
+                    y: 0
+                    width: popupCard.width - 2 * root.popupPadding
+                    height: popupCard.height - 2 * root.popupPadding
+
+                    // previous popup slides out and fades away
+                    Loader {
+                        id: previousPage
+
+                        width: root.prevPageW
+                        height: root.prevPageH
+                        active: root.switchingPopup && root.previousPopup !== ""
+                        source: root.popupSource(root.previousPopup)
+                        x: (pageHolder.width - width) / 2 - (root.switchingPopup ? root.switchDirection * root.pageProgress * pageHolder.travel : 0)
+                        opacity: pageViewport.contentOpacity * (root.switchingPopup ? Math.max(0, 1 - root.pageProgress * 1.8) : 0)
+                        onLoaded: {
+                            if (root.shellPopups.indexOf(root.previousPopup) >= 0)
+                                item.shell = root;
+                        }
+                        onStatusChanged: {
+                            if (status === Loader.Error)
+                                console.error("Failed to load previous popup:", source);
+                        }
+                    }
+
+                    // new popup slides in and fades up
+                    Loader {
+                        id: contentLoader
+
+                        width: actionPopup.pageW
+                        height: actionPopup.pageH
+                        active: root.shownPopup !== ""
+                        source: root.popupSource(root.shownPopup)
+                        x: (pageHolder.width - width) / 2 + (root.switchingPopup ? root.switchDirection * (1 - root.pageProgress) * pageHolder.travel : 0)
+                        opacity: pageViewport.contentOpacity * (root.switchingPopup ? Math.min(1, root.pageProgress * 1.8) : 1)
+                        onLoaded: {
+                            if (root.shellPopups.indexOf(root.shownPopup) >= 0)
+                                item.shell = root;
+                        }
+                        onStatusChanged: {
+                            if (status === Loader.Error)
+                                console.error("Failed to load popup:", source);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Only the resting card takes mouse input, so the empty area over the pill
+        // (and the unused part of the window) stays clickable.
+        mask: Region {
+            x: Math.round((actionPopup.implicitWidth - popupCard.width) / 2)
+            y: actionPopup.topPad
+            width: popupCard.width
+            height: popupCard.height
         }
     }
 }
