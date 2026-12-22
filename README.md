@@ -213,6 +213,12 @@ Stop the shell with `qs kill`.
 
 By default, popups grow out of the clock pill. With this alternative `shell.qml`, **the pill itself expands** and shows the page inside it. This step is optional and comes after [Installation](#-installation).
 
+
+
+https://github.com/user-attachments/assets/c54caa1f-eb1e-4f66-a695-c98ec9285d81
+
+
+
 **1. Back up the current file:**
 
 ```bash
