@@ -13,7 +13,9 @@
 
 It replaces the usual stack of **bar, notification daemon, app launcher, lock screen, OSD** and a pile of helper scripts with a single, consistent, themeable config.
 
+
 https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
+
 
 ---
 
@@ -214,9 +216,7 @@ Stop the shell with `qs kill`.
 By default, popups grow out of the clock pill. With this alternative `shell.qml`, **the pill itself expands** and shows the page inside it. This step is optional and comes after [Installation](#-installation).
 
 
-
-https://github.com/user-attachments/assets/c54caa1f-eb1e-4f66-a695-c98ec9285d81
-
+https://github.com/user-attachments/assets/302f30f6-68dd-41b0-b5c5-ea02a2edfc7d
 
 
 **1. Back up the current file:**
