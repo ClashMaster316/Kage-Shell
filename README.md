@@ -1389,7 +1389,7 @@ ShellRoot {
 }
 
 ```
-</detials>
+</details>
 
 ---
 
