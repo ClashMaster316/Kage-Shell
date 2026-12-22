@@ -13,8 +13,10 @@
 
 It replaces the usual stack of **bar, notification daemon, app launcher, lock screen, OSD** and a pile of helper scripts with a single, consistent, themeable config.
 
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/a42679d0-a7e9-42f1-bb3e-2f696ea2eefc" alt="Kage Shell demo" width="100%">
+</div>
 
-https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
 
 
 ---
