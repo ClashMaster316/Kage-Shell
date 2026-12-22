@@ -320,6 +320,10 @@ Chamge shell.qml to new one :
 nvim ~/.config/quickshell/shell.qml
 ```
 Replace it with this instead :
+
+<details>
+<summary>📋 <b>Click to expand the full <code>shell.qml</code></b></summary>
+  
 ```
 import QtQuick
 import QtQuick.Shapes
@@ -1385,6 +1389,9 @@ ShellRoot {
 }
 
 ```
+</detials>
+
+---
 
 ## 🩺 Troubleshooting
 
