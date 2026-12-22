@@ -162,7 +162,7 @@ The scripts expect the shell to live in `~/.config/quickshell`.
 First, clone the repository:
 
 ```bash
-git clone https://github.com/ClashMaster316/QuickShell-Dot-Pill.git ~/Quickshell-Dot-Pill
+git clone https://github.com/ClashMaster316/Kage-Shell.git ~/Kage-Shell
 ```
 
 Once that succeeds, back up any existing config and copy in the new one:
@@ -172,7 +172,7 @@ Once that succeeds, back up any existing config and copy in the new one:
 [ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
 
 mkdir -p ~/.config
-cp -r ~/Quickshell-Dot-Pill/quickshell ~/.config
+cp -r ~/Kage-Shell/quickshell ~/.config
 ```
 
 Put some images in `~/Pictures/Wallpapers` (png, jpg, webp, bmp or gif) for the wallpaper popup. 🖼️
