@@ -193,39 +193,6 @@ Stop the shell with `qs kill`.
 
 ---
 
-## 🧊 Blur version
-
-Want frosted glass? 🧊 The blur version adds see-through panels with background blur, and matches your Hyprland window border to the chosen theme. 🎨
-
-
-
-https://github.com/user-attachments/assets/f1386d12-9774-4c77-a5b4-7bcdbf9cb756
-
-
-
-> [!IMPORTANT]
-> Blur needs **Hyprland 0.56 or newer** and **Quickshell 0.3 or newer**, with blur enabled in Hyprland.
-
-Finish the [installation](#-installation) first, then run:
-
-```bash
-# back up any existing config first
-[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
-
-mkdir -p ~/.config
-cp -r ~/Kage-Shell/Quickshell-Blur/quickshell ~/.config
-```
-Add these to your Hyprland config.
-
-```lua
-hl.layer_rule({
-  match = { namespace = "^ (clock-action-pill|app-launcher|osd)$" },
-  blur = true,
-  ignore_alpha = 0.6,
-})
-```
-
----
 
 ## 💊 Expanding Pill Mode
 
@@ -1329,6 +1296,41 @@ cp ~/.config/quickshell/shell.qml.bak ~/.config/quickshell/shell.qml
 ```
 
 ---
+
+## 🧊 Blur version
+
+Want frosted glass? 🧊 The blur version adds see-through panels with background blur, and matches your Hyprland window border to the chosen theme. 🎨
+
+
+
+https://github.com/user-attachments/assets/f1386d12-9774-4c77-a5b4-7bcdbf9cb756
+
+
+
+> [!IMPORTANT]
+> Blur needs **Hyprland 0.56 or newer** and **Quickshell 0.3 or newer**, with blur enabled in Hyprland.
+
+Finish the [installation](#-installation) first, then run:
+
+```bash
+# back up any existing config first
+[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
+
+mkdir -p ~/.config
+cp -r ~/Kage-Shell/Quickshell-Blur/quickshell ~/.config
+```
+Add these to your Hyprland config.
+
+```lua
+hl.layer_rule({
+  match = { namespace = "^ (clock-action-pill|app-launcher|osd)$" },
+  blur = true,
+  ignore_alpha = 0.6,
+})
+```
+
+---
+
 
 ## 🎮 Usage
 
