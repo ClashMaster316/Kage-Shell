@@ -1311,6 +1311,16 @@ cp ~/.config/quickshell/shell.qml.bak ~/.config/quickshell/shell.qml
 
 ---
 
+## Blur-Version
+copy config files:
+# back up any existing config first
+```bash
+[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
+
+mkdir -p ~/.config
+cp -r ~/Kage-Shell/QuickShell-Blur/quickshell ~/.config
+
+
 ## 🎮 Usage
 
 ### IPC Commands
