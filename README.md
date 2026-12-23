@@ -176,7 +176,7 @@ Put some images in `~/Pictures/Wallpapers` (png, jpg, webp, bmp or gif) for the 
 
 Run `qs` in a terminal to try it. Quickshell **reloads automatically** when you edit a file.
 
-To start it with Hyprland and bind keys, add one of these to your Hyprland config.
+To start it with Hyprland and bind keys, add these to your Hyprland config.
 
 **Lua (Hyprland 0.55+):**
 
@@ -187,14 +187,6 @@ end)
 
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("qs ipc call lock lock"))
-```
-
-**Classic `hyprland.conf` syntax:**
-
-```ini
-exec-once = qs
-bind = SUPER, SPACE, exec, qs ipc call launcher toggle
-bind = SUPER, L, exec, qs ipc call lock lock
 ```
 
 Stop the shell with `qs kill`.
@@ -216,6 +208,15 @@ Finish the [installation](#-installation) first, then run:
 
 mkdir -p ~/.config
 cp -r ~/Kage-Shell/Quickshell-Blur/quickshell ~/.config
+```
+Add these to your Hyprland config.
+
+```lua
+hl.layer_rule({
+  match = { namespace = "^ (clock-action-pill|app-launcher|osd)$" },
+  blur = true,
+  ignore_alpha = 0.6,
+})
 ```
 
 ---
