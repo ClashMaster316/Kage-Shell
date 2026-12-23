@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐚 Quickshell Shell for Hyprland
+# 🐚 Kage Shell ✨
 
 ### A complete desktop shell for [Hyprland](https://hypr.land), built with [Quickshell](https://quickshell.org) and QML
 
@@ -11,11 +11,10 @@
 
 </div>
 
-It replaces the usual stack of **bar, notification daemon, app launcher, lock screen, OSD** and a pile of helper scripts with a single, consistent, themeable config.
+🧩 It replaces the usual stack of **bar, notification daemon, app launcher, lock screen, OSD** and a pile of helper scripts with a single, consistent, themeable config.
 
 
 https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
-
 
 ---
 
@@ -23,100 +22,91 @@ https://github.com/user-attachments/assets/1422a0a4-aeaf-4723-a926-67fa4e1a77f9
 
 - [✨ Features](#-features)
 - [📋 Requirements](#-requirements)
-- [🚨 Disclaimer](#-disclaimer)
 - [📦 Installation](#-installation)
-- [💊 Expanding Pill Mode (New)](#-expanding-pill-mode-new)
+- [🧊 Blur version](#-blur-version)
+- [💊 Expanding Pill Mode](#-expanding-pill-mode)
 - [🎮 Usage](#-usage)
 - [🔩 Configuration](#-configuration)
-- [🔒 Lock Screen: Read This First](#-lock-screen-read-this-first)
-- [📁 Project Structure](#-project-structure)
+- [🔒 Lock screen safety](#-lock-screen-safety)
 - [🩺 Troubleshooting](#-troubleshooting)
+- [📁 Project structure](#-project-structure)
+- [🚨 Disclaimer](#-disclaimer)
 - [🙏 Credits](#-credits)
+- [📜 License](#-license)
 
 ---
 
 ## ✨ Features
 
 > [!TIP]
-> **New:** the pill itself can now expand to show each page, instead of opening a separate popup. See [Expanding Pill Mode](#-expanding-pill-mode-new).
+> **New:** the pill itself can now expand to show each page, instead of opening a separate popup. See [Expanding Pill Mode](#-expanding-pill-mode).
 
 ### 🕐 Bar
 
-- A floating clock pill at the top of the screen expands on hover into quick actions: calendar, control panel, wallpaper, notifications, screenshot, clipboard and color picker.
-- A workspace pill shows one shape per workspace (1-5 always visible, 6-10 only while they hold windows). Click to switch.
-- Popups grow out of the pill and slide past each other when you switch between them. Click outside to close.
+- 🕐 A floating clock pill at the top of the screen expands on hover into quick actions: calendar, control panel, wallpaper, notifications, screenshot, clipboard and color picker.
+- 🟢 A workspace pill shows one shape per workspace (1-5 always visible, 6-10 only while they hold windows). Click to switch.
+- 🪟 Popups grow out of the pill and slide past each other when you switch between them. Click outside to close.
 
 ### 🧰 Control Panel
 
-- Wi-Fi and Bluetooth toggles with network and device lists: scan, connect (asks for a password when needed) and disconnect.
-- Airplane mode, Caffeine (blocks idling) and Night light.
-- Volume, microphone and brightness sliders, power profile switcher and battery status.
-- Media card with blurred cover art (any MPRIS player).
-- Lock, suspend, reboot and power off buttons.
+- 📶 Wi-Fi and Bluetooth toggles with network and device lists: scan, connect (asks for a password when needed) and disconnect.
+- ✈️ Airplane mode, Caffeine (blocks idling) and Night light.
+- 🔊 Volume, microphone and brightness sliders, power profile switcher and battery status.
+- 🎵 Media card with blurred cover art (any MPRIS player).
+- ⏻ Lock, suspend, reboot and power off buttons.
 
 ### 🚀 App Launcher
 
-- Fuzzy app search, ranked by how often you launch each app.
-- Built-in calculator (press Enter to copy the result) and a "search the web" fallback.
-- Terminal apps open in your `$TERMINAL`.
+- 🔍 Fuzzy app search, ranked by how often you launch each app.
+- 🧮 Built-in calculator (press Enter to copy the result) and a "search the web" fallback.
+- 💻 Terminal apps open in your `$TERMINAL`.
 
 ### 🔔 Notifications
 
-- Built-in notification server (no `mako` or `dunst` needed) with history, action buttons, images, urgency and a badge on the bar.
+- 📬 Built-in notification server (no `mako` or `dunst` needed) with history, action buttons, images, urgency and a badge on the bar.
 
 ### 📸 Screenshots and Screen Recording
 
-- Capture a region, window or full screen, then copy and/or save it. Optional annotation, cursor capture and countdown timer.
-- Screen or region recording with one-click stop.
+- ✂️ Capture a region, window or full screen, then copy and/or save it. Optional annotation, cursor capture and countdown timer.
+- 🎥 Screen or region recording with one-click stop.
 
 ### 📋 Clipboard History
 
-- Text and image history with search, re-copy, delete and wipe.
+- 🗂️ Text and image history with search, re-copy, delete and wipe.
 
 ### 🎨 Color Picker
 
-- Pick any color on screen, copy it as HEX, RGB or HSL, and keep a history of the last 20 colors.
+- 🌈 Pick any color on screen, copy it as HEX, RGB or HSL, and keep a history of the last 20 colors.
 
 ### 🌆 Wallpapers and Theming
 
-- Thumbnail grid of `~/Pictures/Wallpapers` with random pick, restored automatically at login.
-- Six accent colors (red, yellow, blue, purple, orange, green) that recolor the whole shell and are remembered between sessions.
+- 🖼️ Thumbnail grid of `~/Pictures/Wallpapers` with random pick, restored automatically at login.
+- 🎨 Six accent colors (red, yellow, blue, purple, orange, green) that recolor the whole shell and are remembered between sessions.
 
 ### 🔒 Lock Screen
 
-- Native Wayland session lock on every monitor, with your wallpaper, avatar (`~/.face`), battery and a password prompt.
+- 🛡️ Native Wayland session lock on every monitor, with your wallpaper, avatar (`~/.face`), battery and a password prompt.
 
 ### 🔊 OSD
 
-- A slim bar on the right edge slides in whenever volume or brightness changes, including changes made from keybinds.
+- 📊 A slim bar on the right edge slides in whenever volume or brightness changes, including changes made from keybinds.
 
 ---
 
 ## 📋 Requirements
 
-- Arch Linux (other distros work if you install the equivalent packages)
-- Hyprland **0.55 or newer**
-- systemd (for `loginctl` and `systemctl`) and PipeWire
+- 🐧 Arch Linux (other distros work if you install the equivalent packages)
+- 🪟 Hyprland **0.55 or newer**
+- 🔧 systemd (for `loginctl` and `systemctl`) and PipeWire
 
 > [!IMPORTANT]
 > Hyprland older than 0.55 won't work. Workspace switching depends on the new Lua dispatcher syntax (`hl.dsp.focus(...)`).
 
 ---
 
-## 🚨 Disclaimer
-
-This project is provided **"as is"**, without warranty of any kind. Use it at your own risk. The author accepts no responsibility for any damage, data loss, lockouts or other issues arising from its installation or use.
-
-Before installing, back up your existing configuration and review the code. Please also [test the lock screen safely](#-lock-screen-read-this-first) before relying on it.
-
-> [!NOTE]
-> This shell was developed with the help of AI.
-
----
-
 ## 📦 Installation
 
-### 1. Install Packages
+### 1️⃣ Install packages
 
 Everything is in the official repositories, so **no AUR helper is needed**.
 
@@ -153,14 +143,14 @@ sudo pacman -S --needed \
 > [!TIP]
 > Optional: install `hypridle` if you want the screen to lock automatically on idle or suspend.
 
-### 2. Enable Services
+### 2️⃣ Enable services
 
 ```bash
 sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 ```
 
-### 3. Install the Config
+### 3️⃣ Install the config
 
 The scripts expect the shell to live in `~/.config/quickshell`.
 
@@ -182,7 +172,7 @@ cp -r ~/Kage-Shell/quickshell ~/.config
 
 Put some images in `~/Pictures/Wallpapers` (png, jpg, webp, bmp or gif) for the wallpaper popup.
 
-### 4. Start It
+### 4️⃣ Start it
 
 Run `qs` in a terminal to try it. Quickshell **reloads automatically** when you edit a file.
 
@@ -211,9 +201,31 @@ Stop the shell with `qs kill`.
 
 ---
 
-## ✨ Expanding Pill Mode (New)
+## 🧊 Blur version
 
-By default, popups grow out of the clock pill. With this alternative `shell.qml`, **the pill itself expands** and shows the page inside it. This step is optional and comes after [Installation](#-installation).
+Want frosted glass? 🧊 The blur version adds see-through panels with background blur, and matches your Hyprland window border to the chosen theme. 🎨
+
+> [!IMPORTANT]
+> Blur needs **Hyprland 0.56 or newer** and **Quickshell 0.3 or newer**, with blur enabled in Hyprland.
+
+Finish the [installation](#-installation) first, then run:
+
+```bash
+# back up any existing config first
+[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
+
+mkdir -p ~/.config
+cp -r ~/Kage-Shell/Quickshell-Blur/quickshell ~/.config
+```
+
+---
+
+## 💊 Expanding Pill Mode
+
+> [!WARNING]
+> This `shell.qml` is made for the standard version. Using it with the blur version removes the blur from the two pills.
+
+By default, popups grow out of the clock pill. With this alternative `shell.qml`, **the pill itself expands** and shows the page inside it. This step is optional and comes after [installation](#-installation).
 
 
 https://github.com/user-attachments/assets/302f30f6-68dd-41b0-b5c5-ea02a2edfc7d
@@ -1311,22 +1323,9 @@ cp ~/.config/quickshell/shell.qml.bak ~/.config/quickshell/shell.qml
 
 ---
 
-## Blur-Version
-
-copy config files:
-
-```bash
-# back up any existing config first
-[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
-
-mkdir -p ~/.config
-cp -r ~/Kage-Shell/Quickshell-Blur/quickshell ~/.config
-```
----
-
 ## 🎮 Usage
 
-### IPC Commands
+### 📡 IPC commands
 
 | Command | Action |
 | --- | --- |
@@ -1335,7 +1334,7 @@ cp -r ~/Kage-Shell/Quickshell-Blur/quickshell ~/.config
 | `qs ipc call lock unlock` | Recovery hatch: run from a TTY if you ever get stuck |
 | `qs ipc call lock isLocked` | Print whether the session is locked |
 
-### Launcher Keys
+### ⌨️ Launcher keys
 
 | Key | Action |
 | --- | --- |
@@ -1359,10 +1358,10 @@ Most settings are plain properties near the top of each file.
 | `shell.qml` | `maxNotifications` | How many notifications to keep (default 50) |
 | `applauncher/AppLauncher.qml` | `terminal`, `searchUrl` | Terminal for terminal apps (`$TERMINAL`, then `kitty`) and the web search URL (DuckDuckGo) |
 | `popups/ControlPanelPopup.qml` | `lockCmd`, `suspendCmd`, `rebootCmd`, `poweroffCmd` | Commands behind the power buttons |
-| `lockscreen/Lockscreen.qml` | `testUnlockSeconds`, `useSystemPam` | Lock screen test mode and PAM stack (see [Lock Screen](#-lock-screen-read-this-first)) |
+| `lockscreen/Lockscreen.qml` | `testUnlockSeconds`, `useSystemPam` | Lock screen test mode and PAM stack (see [Lock Screen](#-lock-screen-safety)) |
 | `Theme.qml` | `themes` | Accent colors on offer |
 
-### Environment Variables
+### 🌱 Environment variables
 
 | Variable | Default | Effect |
 | --- | --- | --- |
@@ -1374,13 +1373,13 @@ Most settings are plain properties near the top of each file.
 | `WALLPAPER_BACKEND` | auto-detect | `awww`, `swww`, `hyprpaper` or `swaybg` |
 | `WALLPAPER_TRANSITION` | `grow` | `grow`, `fade`, `wipe`, `center`, `outer`, `any`, `random`, `simple` or `none` (awww/swww only) |
 
-### Saved State
+### 💾 Saved state
 
 The shell keeps its state in `~/.cache/quickshell/`: the chosen theme, current wallpaper, launcher usage counts, color history and decoded clipboard images.
 
 ---
 
-## 🔒 Lock Screen: Read This First
+## 🔒 Lock screen safety
 
 > [!WARNING]
 > A broken lock screen can lock you out of your own session. Test it safely before relying on it!
@@ -1396,7 +1395,23 @@ By default the lock uses its own password-only PAM config (`lockscreen/pam/passw
 
 ---
 
-## 📁 Project Structure
+## 🩺 Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| **Icons show as empty boxes** | Install both `ttf-jetbrains-mono` and `ttf-jetbrains-mono-nerd`, then restart the shell. |
+| **Clicking workspaces does nothing** | Your Hyprland is older than 0.55. Update it. |
+| **Notifications do not appear** | Another notification daemon is probably running. Stop `mako`, `dunst` or `swaync`. |
+| **Wi-Fi or Bluetooth shows "not found"** | Install `networkmanager` or `bluez-utils` and make sure the services are running. |
+| **No battery info** | Make sure `upower.service` is enabled. |
+| **Wallpaper does not change** | Install one of `awww`, `swww`, `hyprpaper` or `swaybg`, or set `WALLPAPER_BACKEND`. |
+| **Clipboard history is empty** | Install `cliphist` and `wl-clipboard`, and check that `watchClipboard` is `true` in `shell.qml`. |
+| **Night light switches itself off** | The command in `nightLightCmd` is missing or crashed. Install `gammastep` or change the command. |
+| **Anything else** | Run `qs` from a terminal and read the errors it prints. |
+
+---
+
+## 📁 Project structure
 
 ```
 .
@@ -1431,19 +1446,14 @@ By default the lock uses its own password-only PAM config (`lockscreen/pam/passw
 
 ---
 
-## 🩺 Troubleshooting
+## 🚨 Disclaimer
 
-| Problem | Fix |
-| --- | --- |
-| **Icons show as empty boxes** | Install both `ttf-jetbrains-mono` and `ttf-jetbrains-mono-nerd`, then restart the shell. |
-| **Clicking workspaces does nothing** | Your Hyprland is older than 0.55. Update it. |
-| **Notifications do not appear** | Another notification daemon is probably running. Stop `mako`, `dunst` or `swaync`. |
-| **Wi-Fi or Bluetooth shows "not found"** | Install `networkmanager` or `bluez-utils` and make sure the services are running. |
-| **No battery info** | Make sure `upower.service` is enabled. |
-| **Wallpaper does not change** | Install one of `awww`, `swww`, `hyprpaper` or `swaybg`, or set `WALLPAPER_BACKEND`. |
-| **Clipboard history is empty** | Install `cliphist` and `wl-clipboard`, and check that `watchClipboard` is `true` in `shell.qml`. |
-| **Night light switches itself off** | The command in `nightLightCmd` is missing or crashed. Install `gammastep` or change the command. |
-| **Anything else** | Run `qs` from a terminal and read the errors it prints. |
+This project is provided **"as is"**, without warranty of any kind. Use it at your own risk. The author accepts no responsibility for any damage, data loss, lockouts or other issues arising from its installation or use.
+
+Before installing, back up your existing configuration and review the code. Please also [test the lock screen safely](#-lock-screen-safety) before relying on it.
+
+> [!NOTE]
+> This shell was developed with the help of AI 🤖.
 
 ---
 
@@ -1454,3 +1464,9 @@ Built on [Quickshell](https://quickshell.org).
 - Screenshots use [grim](https://sr.ht/~emersion/grim/), [slurp](https://github.com/emersion/slurp) and [satty](https://github.com/Satty-org/Satty)
 - Clipboard history uses [cliphist](https://github.com/sentriz/cliphist)
 - The color picker uses [hyprpicker](https://github.com/hyprwm/hyprpicker)
+
+---
+
+## 📜 License
+
+See [LICENSE](LICENSE). ⚖️
