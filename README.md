@@ -197,6 +197,12 @@ Stop the shell with `qs kill`.
 
 Want frosted glass? 🧊 The blur version adds see-through panels with background blur, and matches your Hyprland window border to the chosen theme. 🎨
 
+
+
+https://github.com/user-attachments/assets/f1386d12-9774-4c77-a5b4-7bcdbf9cb756
+
+
+
 > [!IMPORTANT]
 > Blur needs **Hyprland 0.56 or newer** and **Quickshell 0.3 or newer**, with blur enabled in Hyprland.
 
